@@ -8,8 +8,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Chapp - Clientes',
-  description: 'Chapp - Plataforma de gerenciamento de clientes',
+  title: 'Get Empréstimos - Clientes',
+  description: 'Get Empréstimos - Plataforma de gerenciamento de clientes',
   generator: 'v0.app',
   robots: {
     index: false,

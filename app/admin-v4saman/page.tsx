@@ -5,7 +5,7 @@ import { clients } from "@/lib/clients"
 export default function AdminPage() {
   return (
     <div className="min-h-screen bg-background">
-      <DashboardHeader title="Chapp - Clientes" />
+      <DashboardHeader title="Get Empréstimos - Clientes" />
       <main className="container mx-auto px-4 py-12">
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-foreground">Selecione um Cliente</h2>

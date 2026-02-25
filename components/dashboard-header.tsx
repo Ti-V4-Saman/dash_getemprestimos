@@ -20,7 +20,7 @@ export function DashboardHeader({ title, subtitle, showBackLink = false, showDat
               className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               <LayoutDashboard className="w-4 h-4" />
-              <span>Chapp</span>
+              <span>Get Empréstimos</span>
             </Link>
           )}
           {showBackLink && <span className="text-muted-foreground">/</span>}

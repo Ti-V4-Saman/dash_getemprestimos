@@ -14,7 +14,7 @@ import {
   calcularCPM,
 } from "./types"
 
-const DB_PREFIX = "CHAPP"
+const DB_PREFIX = "GETEMPRESTIMOS"
 
 // Interfaces para dados do banco
 interface MetaAdsRow {
@@ -62,7 +62,7 @@ export async function getTrafficKpis(startDate?: string, endDate?: string): Prom
           COALESCE(SUM(clicks_no_link), 0) as cliques,
           COALESCE(SUM(leads), 0) as leads,
           COALESCE(SUM(CAST(downloads AS UNSIGNED)), 0) as downloads
-        FROM chapp.bd_meta_ads
+        FROM getemprestimos.bd_meta_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -74,7 +74,7 @@ export async function getTrafficKpis(startDate?: string, endDate?: string): Prom
           COALESCE(SUM(alcance), 0) as alcance,
           COALESCE(SUM(clicks_no_link), 0) as cliques,
           COALESCE(SUM(instalacoes), 0) as downloads
-        FROM chapp.bd_google_ads
+        FROM getemprestimos.bd_google_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -104,7 +104,7 @@ export async function getTrafficKpis(startDate?: string, endDate?: string): Prom
       valorInvestido,
     }
   } catch (error) {
-    console.error("Erro ao buscar KPIs de tráfego:", error)
+    console.error("Erro ao buscar KPIs de tráfego do Get Empréstimos:", error)
     return {
       cpm: 0,
       impressoes: 0,
@@ -141,7 +141,7 @@ export async function getMetaTrafficCampaigns(startDate?: string, endDate?: stri
         COALESCE(SUM(m.mensagens_enviadas), 0) as mensagens_enviadas,
         COALESCE(SUM(m.leads), 0) as leads,
         COALESCE(SUM(CAST(m.downloads AS UNSIGNED)), 0) as downloads
-      FROM chapp.bd_meta_ads m
+      FROM getemprestimos.bd_meta_ads m
       WHERE 1=1 ${dateFilter}
       GROUP BY m.campanha, m.conjunto, m.anuncio, m.creative_id`,
       undefined,
@@ -156,7 +156,7 @@ export async function getMetaTrafficCampaigns(startDate?: string, endDate?: stri
       const placeholders = creativeIds.map(() => '?').join(',')
       const creativeUrls = await query<CreativeUrl[]>(
         `SELECT creative_id, url, type 
-         FROM chapp.creatives_urls 
+         FROM getemprestimos.creatives_urls 
          WHERE creative_id IN (${placeholders})`,
         creativeIds,
         DB_PREFIX
@@ -302,7 +302,7 @@ export async function getMetaTrafficCampaigns(startDate?: string, endDate?: stri
 
     return campanhas
   } catch (error) {
-    console.error("Erro ao buscar campanhas Meta:", error)
+    console.error("Erro ao buscar campanhas Meta do Get Empréstimos:", error)
     return []
   }
 }
@@ -323,7 +323,7 @@ export async function getGoogleTrafficCampaigns(startDate?: string, endDate?: st
         COALESCE(SUM(alcance), 0) as alcance,
         COALESCE(SUM(clicks_no_link), 0) as cliques,
         COALESCE(SUM(instalacoes), 0) as downloads
-      FROM chapp.bd_google_ads
+      FROM getemprestimos.bd_google_ads
       ${dateFilter}
       GROUP BY campanha, conjunto
       ORDER BY campanha, conjunto`,
@@ -405,7 +405,7 @@ export async function getGoogleTrafficCampaigns(startDate?: string, endDate?: st
 
     return campanhas
   } catch (error) {
-    console.error("Erro ao buscar campanhas Google:", error)
+    console.error("Erro ao buscar campanhas Google do Get Empréstimos:", error)
     return []
   }
 }
@@ -434,7 +434,7 @@ export async function getDailyTrafficMetrics(startDate?: string, endDate?: strin
           CAST(downloads AS UNSIGNED) as downloads, 
           impressoes, 
           clicks_no_link as cliques 
-        FROM chapp.bd_meta_ads ${dateFilter}
+        FROM getemprestimos.bd_meta_ads ${dateFilter}
         UNION ALL
         SELECT 
           data, 
@@ -443,7 +443,7 @@ export async function getDailyTrafficMetrics(startDate?: string, endDate?: strin
           instalacoes as downloads, 
           impressoes, 
           clicks_no_link as cliques 
-        FROM chapp.bd_google_ads ${dateFilter}
+        FROM getemprestimos.bd_google_ads ${dateFilter}
       ) as combined
       GROUP BY data, data_formatada
       ORDER BY data_original ASC`,
@@ -460,7 +460,7 @@ export async function getDailyTrafficMetrics(startDate?: string, endDate?: strin
       cliques: Number(row.cliques) || 0,
     }))
   } catch (error) {
-    console.error("Erro ao buscar métricas diárias:", error)
+    console.error("Erro ao buscar métricas diárias do Get Empréstimos:", error)
     return []
   }
 }
@@ -479,7 +479,7 @@ export async function getPlatformComparison(startDate?: string, endDate?: string
           COALESCE(SUM(impressoes), 0) as impressoes,
           COALESCE(SUM(clicks_no_link), 0) as cliques,
           COALESCE(SUM(leads), 0) as leads
-        FROM chapp.bd_meta_ads
+        FROM getemprestimos.bd_meta_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -490,7 +490,7 @@ export async function getPlatformComparison(startDate?: string, endDate?: string
           COALESCE(SUM(impressoes), 0) as impressoes,
           COALESCE(SUM(clicks_no_link), 0) as cliques,
           COALESCE(SUM(instalacoes), 0) as downloads
-        FROM chapp.bd_google_ads
+        FROM getemprestimos.bd_google_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -521,7 +521,7 @@ export async function getPlatformComparison(startDate?: string, endDate?: string
       },
     ]
   } catch (error) {
-    console.error("Erro ao buscar comparação de plataformas:", error)
+    console.error("Erro ao buscar comparação de plataformas do Get Empréstimos:", error)
     return []
   }
 }

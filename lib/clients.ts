@@ -10,11 +10,11 @@ export interface Client {
 export const clients: Client[] = [
   {
     id: "1",
-    name: "Chapp",
-    slug: "chapp",
-    description: "Dashboard de Performance Chapp",
+    name: "Get Empréstimos",
+    slug: "getemprestimos",
+    description: "Dashboard de Performance Get Empréstimos",
     image: "https://v4saman.com/wp-content/uploads/2026/02/fe4qmmagdqro9ovqsqai.jpg",
-    dbPrefix: "CHAPP", // Usa variáveis CHAPP_DB_HOST, CHAPP_DB_USER, etc.
+    dbPrefix: "GETEMPRESTIMOS", // Usa variáveis GETEMPRESTIMOS_DB_HOST, GETEMPRESTIMOS_DB_USER, etc.
   },
 ]
 

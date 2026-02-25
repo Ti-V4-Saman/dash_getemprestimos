@@ -50,7 +50,7 @@ export function TrafficDashboard() {
         const endStr = endDate.toISOString().split("T")[0]
 
         const response = await fetch(
-          `/api/chapp/data?startDate=${startStr}&endDate=${endStr}`
+          `/api/getemprestimos/data?startDate=${startStr}&endDate=${endStr}`
         )
         
         if (response.ok) {
