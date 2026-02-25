@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useDateFilter } from "@/lib/date-filter-context"
 import type { TrafficMetrics, TrafficCampaign, DailyMetrics, PlatformComparison } from "@/lib/types"
 import { formatarMoeda, formatarNumero, formatarNumeroCompacto } from "@/lib/types"
-import { Loader2, DollarSign, MousePointerClick, Eye, Download, UserPlus, TrendingUp } from "lucide-react"
+import { Loader2, DollarSign, MousePointerClick, Eye, UserPlus, TrendingUp } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/empty-state"
 import { TrafficMetricCard } from "@/components/traffic-metric-card"
@@ -104,12 +104,6 @@ export function TrafficDashboard() {
       icon: UserPlus,
       description: `CPL: ${formatarMoeda(data.kpis.cpl)}`,
     },
-    {
-      title: "Downloads",
-      value: formatarNumero(data.kpis.downloads),
-      icon: Download,
-      description: `CPD: ${formatarMoeda(data.kpis.cpd)}`,
-    },
   ]
 
   const secondaryMetrics = [
@@ -137,11 +131,6 @@ export function TrafficDashboard() {
       title: "Cliques",
       value: formatarNumeroCompacto(data.kpis.cliques),
       subtitle: "Total de cliques",
-    },
-    {
-      title: "Alcance",
-      value: formatarNumeroCompacto(data.kpis.alcance),
-      subtitle: "Pessoas alcançadas",
     },
   ]
 

@@ -3,12 +3,10 @@
 import { useState } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { ChevronDown, ChevronRight, Play, Image as ImageIcon, Layers } from "lucide-react"
+import { ChevronDown, ChevronRight } from "lucide-react"
 import type { TrafficCampaign, TrafficAdSet, TrafficAd } from "@/lib/types"
 import { formatarMoeda, formatarNumero, formatarNumeroCompacto } from "@/lib/types"
-import { CreativeCarousel } from "./creative-carousel"
 
 interface TrafficCampaignsTableProps {
   metaCampaigns: TrafficCampaign[]
@@ -43,7 +41,7 @@ interface CampaignsListProps {
   platform: 'meta' | 'google'
 }
 
-function CampaignsList({ campaigns, platform }: CampaignsListProps) {
+function CampaignsList({ campaigns }: CampaignsListProps) {
   const [expandedCampaigns, setExpandedCampaigns] = useState<Set<string>>(new Set())
   const [expandedAdSets, setExpandedAdSets] = useState<Set<string>>(new Set())
 
@@ -126,16 +124,8 @@ function CampaignsList({ campaigns, platform }: CampaignsListProps) {
                   <p className="font-semibold">{formatarNumeroCompacto(campaign.metrics.cliques)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-muted-foreground">Downloads</p>
-                  <p className="font-semibold">{formatarNumeroCompacto(campaign.metrics.downloads)}</p>
-                </div>
-                <div>
                   <p className="text-xs text-muted-foreground">CPC</p>
                   <p className="font-semibold">{formatarMoeda(campaign.metrics.cpc)}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">CPD</p>
-                  <p className="font-semibold">{formatarMoeda(campaign.metrics.cpd)}</p>
                 </div>
               </div>
             </div>
@@ -193,27 +183,19 @@ function CampaignsList({ campaigns, platform }: CampaignsListProps) {
                           <p className="text-sm font-semibold">{formatarNumero(adSet.metrics.cliques)}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-muted-foreground">Downloads</p>
-                          <p className="text-sm font-semibold">{formatarNumero(adSet.metrics.downloads)}</p>
-                        </div>
-                        <div>
                           <p className="text-xs text-muted-foreground">CPC</p>
                           <p className="text-sm font-semibold">{formatarMoeda(adSet.metrics.cpc)}</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground">CPD</p>
-                          <p className="text-sm font-semibold">{formatarMoeda(adSet.metrics.cpd)}</p>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Ads (Creatives) */}
+                  {/* Ads */}
                   {expandedAdSets.has(adSet.id) && adSet.anuncios.length > 0 && (
                     <div className="p-4 pl-20 bg-background/50">
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                      <div className="space-y-2">
                         {adSet.anuncios.map((ad) => (
-                          <AdCreativeCard key={ad.id} ad={ad} />
+                          <AdRow key={ad.id} ad={ad} />
                         ))}
                       </div>
                     </div>
@@ -228,64 +210,40 @@ function CampaignsList({ campaigns, platform }: CampaignsListProps) {
   )
 }
 
-interface AdCreativeCardProps {
+interface AdRowProps {
   ad: TrafficAd
 }
 
-function AdCreativeCard({ ad }: AdCreativeCardProps) {
+function AdRow({ ad }: AdRowProps) {
   return (
-    <Card className="overflow-hidden hover:shadow-lg transition-shadow">
-      {/* Creative Media */}
-      {ad.criativo ? (
-        <div className="relative">
-          <CreativeCarousel 
-            urls={ad.criativo.urls} 
-            creativeId={ad.criativo.id}
-            tipo={ad.criativo.tipo}
-          />
-          {ad.criativo.isCarousel && (
-            <Badge className="absolute top-2 left-2 z-10" variant="default">
-              <Layers className="w-3 h-3 mr-1" />
-              Carousel
-            </Badge>
-          )}
+    <div className="flex items-center justify-between py-2 px-3 rounded-md bg-muted/30 hover:bg-muted/50 transition-colors">
+      <p className="text-sm font-medium flex-1 truncate mr-4">{ad.nome}</p>
+      <div className="flex gap-6 text-right shrink-0">
+        <div>
+          <p className="text-xs text-muted-foreground">Investimento</p>
+          <p className="text-sm font-semibold">{formatarMoeda(ad.metrics.valorInvestido)}</p>
         </div>
-      ) : (
-        <div className="relative aspect-video bg-muted flex items-center justify-center">
-          <ImageIcon className="w-12 h-12 text-muted-foreground" />
+        <div>
+          <p className="text-xs text-muted-foreground">Impressões</p>
+          <p className="text-sm font-semibold">{formatarNumeroCompacto(ad.metrics.impressoes)}</p>
         </div>
-      )}
-
-      {/* Ad Metrics */}
-      <div className="p-3 space-y-2">
-        <h6 className="font-medium text-sm line-clamp-2">{ad.nome}</h6>
-        <div className="grid grid-cols-2 gap-2 text-xs">
-          <div>
-            <p className="text-muted-foreground">Investimento</p>
-            <p className="font-semibold">{formatarMoeda(ad.metrics.valorInvestido)}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground">Impressões</p>
-            <p className="font-semibold">{formatarNumeroCompacto(ad.metrics.impressoes)}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground">Cliques</p>
-            <p className="font-semibold">{formatarNumeroCompacto(ad.metrics.cliques)}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground">Downloads</p>
-            <p className="font-semibold">{ad.metrics.downloads}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground">CPC</p>
-            <p className="font-semibold">{formatarMoeda(ad.metrics.cpc)}</p>
-          </div>
-          <div>
-            <p className="text-muted-foreground">CPD</p>
-            <p className="font-semibold">{formatarMoeda(ad.metrics.cpd)}</p>
-          </div>
+        <div>
+          <p className="text-xs text-muted-foreground">Cliques</p>
+          <p className="text-sm font-semibold">{formatarNumeroCompacto(ad.metrics.cliques)}</p>
+        </div>
+        <div>
+          <p className="text-xs text-muted-foreground">Leads</p>
+          <p className="text-sm font-semibold">{ad.metrics.leads}</p>
+        </div>
+        <div>
+          <p className="text-xs text-muted-foreground">CPL</p>
+          <p className="text-sm font-semibold">{formatarMoeda(ad.metrics.cpl)}</p>
+        </div>
+        <div>
+          <p className="text-xs text-muted-foreground">CPC</p>
+          <p className="text-sm font-semibold">{formatarMoeda(ad.metrics.cpc)}</p>
         </div>
       </div>
-    </Card>
+    </div>
   )
 }
