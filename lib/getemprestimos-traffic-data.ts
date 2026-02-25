@@ -273,14 +273,14 @@ export async function getDailyTrafficMetrics(startDate?: string, endDate?: strin
         COALESCE(SUM(valor_gasto), 0) as valorInvestido,
         COALESCE(SUM(leads), 0) as leads,
         COALESCE(SUM(impressoes), 0) as impressoes,
-        COALESCE(SUM(cliques), 0) as cliques
+        COALESCE(SUM(clicks_no_link), 0) as cliques
       FROM (
         SELECT 
           data, 
           valor_gasto, 
           leads, 
           impressoes, 
-          clicks_no_link as cliques 
+          clicks_no_link
         FROM getemprestimos.bd_meta_ads ${dateFilter}
         UNION ALL
         SELECT 
@@ -288,7 +288,7 @@ export async function getDailyTrafficMetrics(startDate?: string, endDate?: strin
           valor_gasto, 
           0 as leads, 
           impressoes, 
-          clicks_no_link as cliques 
+          clicks_no_link
         FROM getemprestimos.bd_google_ads ${dateFilter}
       ) as combined
       GROUP BY data, data_formatada

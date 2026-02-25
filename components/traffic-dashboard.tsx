@@ -144,7 +144,7 @@ export function TrafficDashboard() {
 
       {/* Main KPI Cards */}
       <section>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {mainMetrics.map((metric) => (
             <TrafficMetricCard
               key={metric.title}
@@ -160,7 +160,7 @@ export function TrafficDashboard() {
 
       {/* Secondary Metrics Grid */}
       <section>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {secondaryMetrics.map((metric) => (
             <Card key={metric.title} className="p-4">
               <div className="space-y-1">

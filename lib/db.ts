@@ -22,6 +22,15 @@ function getPool(clientPrefix: string = "MYSQL"): Pool {
     let user = process.env[`${prefix}_DB_USER`]
     let password = process.env[`${prefix}_DB_PASSWORD`]
 
+    // Fallback para CHAPP_* (compatibilidade com variáveis renomeadas recentemente)
+    if (!host && prefix === "GETEMPRESTIMOS") {
+      host = process.env.CHAPP_DB_HOST
+      database = process.env.CHAPP_DB_DATABASE
+      user = process.env.CHAPP_DB_USER
+      password = process.env.CHAPP_DB_PASSWORD
+      port = Number(process.env.CHAPP_DB_PORT) || 3306
+    }
+
     // Fallback para MYSQL_* se o prefixo específico não existir
     if (!host && prefix !== "MYSQL") {
       console.log(`[v0] ${prefix}_DB_HOST not found, trying MYSQL_DB_HOST fallback...`)
