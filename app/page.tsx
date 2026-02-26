@@ -3,8 +3,8 @@ import { TrafficDashboard } from "@/components/traffic-dashboard"
 import { DateFilterProvider } from "@/lib/date-filter-context"
 
 export const metadata = {
-  title: "Chapp | Dashboard de Tráfego Pago",
-  description: "Chapp - Plataforma de gestão de tráfego pago (Google Ads e Meta Ads)",
+  title: "Get Empréstimos | Dashboard de Tráfego Pago",
+  description: "Get Empréstimos - Plataforma de gestão de tráfego pago (Google Ads e Meta Ads)",
 }
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
     <DateFilterProvider>
       <div className="min-h-screen bg-background">
         <DashboardHeader 
-          title="Chapp" 
+          title="Get Empréstimos" 
           subtitle="Dashboard de Tráfego Pago" 
           showDateFilter 
         />

@@ -3,28 +3,16 @@
 export interface TrafficMetrics {
   cpm: number
   impressoes: number
-  alcance: number
   cliques: number
   cpc: number
-  downloads: number
-  cpd: number
   leads: number
   cpl: number
   valorInvestido: number
 }
 
-export interface AdCreative {
-  id: string
-  urls: string[] // Array para suportar carousel
-  tipo: 'imagem' | 'video'
-  isCarousel: boolean
-  thumbnail?: string
-}
-
 export interface TrafficAd {
   id: string
   nome: string
-  criativo?: AdCreative
   metrics: TrafficMetrics
 }
 
@@ -47,7 +35,6 @@ export interface DailyMetrics {
   data: string
   valorInvestido: number
   leads: number
-  downloads: number
   impressoes: number
   cliques: number
 }
@@ -65,10 +52,6 @@ export interface PlatformComparison {
 // Utility functions
 export function calcularCPC(valorGasto: number, cliques: number): number {
   return cliques > 0 ? valorGasto / cliques : 0
-}
-
-export function calcularCPD(valorGasto: number, downloads: number): number {
-  return downloads > 0 ? valorGasto / downloads : 0
 }
 
 export function calcularCPL(valorGasto: number, leads: number): number {

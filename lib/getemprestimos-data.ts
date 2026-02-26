@@ -1,8 +1,8 @@
 import { query } from "./db"
 import type { Campaign, AdSet, Ad, FunnelData } from "./mock-data"
 
-// Prefixo do banco de dados para o Chapp
-const DB_PREFIX = "CHAPP"
+// Prefixo do banco de dados para o Get Empréstimos
+const DB_PREFIX = "GETEMPRESTIMOS"
 
 // Interfaces para os dados vindos do banco
 interface MetaAdsRow {
@@ -26,11 +26,11 @@ interface CrmRow {
   total_contato_realizado?: number
 }
 
-// Fetch Chapp KPI data (Investimento, Vendas e KPIs Calculados)
-export async function getChappKpis(startDate?: string, endDate?: string) {
+// Fetch Get Empréstimos KPI data (Investimento, Vendas e KPIs Calculados)
+export async function getGetEmprestimosKpis(startDate?: string, endDate?: string) {
   try {
-    console.log("[v0] getChappKpis: Starting with DB_PREFIX:", DB_PREFIX)
-    console.log("[v0] getChappKpis: Date filter:", { startDate, endDate })
+    console.log("[v0] getGetEmprestimosKpis: Starting with DB_PREFIX:", DB_PREFIX)
+    console.log("[v0] getGetEmprestimosKpis: Date filter:", { startDate, endDate })
     
     const dateFilter = startDate && endDate 
       ? `WHERE data BETWEEN '${startDate}' AND '${endDate}'`
@@ -46,7 +46,7 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
         `SELECT 
           COALESCE(SUM(valor_gasto), 0) as total_investimento,
           COALESCE(SUM(conversoes), 0) as total_vendas
-        FROM chapp.bd_google_ads
+        FROM getemprestimos.bd_google_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -55,7 +55,7 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
         `SELECT 
           COALESCE(SUM(valor_gasto), 0) as total_investimento,
           COALESCE(SUM(leads), 0) as total_vendas
-        FROM chapp.bd_meta_ads
+        FROM getemprestimos.bd_meta_ads
         ${dateFilter}`,
         undefined,
         DB_PREFIX
@@ -63,12 +63,12 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
       // Faturamento: soma do price dos leads Ganho no período
       query<any[]>(
         `SELECT COALESCE(SUM(dc.price), 0) AS total_faturamento
-        FROM chapp.dados_crm dc
+        FROM getemprestimos.dados_crm dc
         JOIN (
           SELECT
             id_lead,
             MAX(id) AS max_id
-          FROM chapp.dados_crm
+          FROM getemprestimos.dados_crm
           WHERE
             ${dateFilterMovimentacao}
             AND status = 'Ganho'
@@ -77,10 +77,10 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
         undefined,
         DB_PREFIX
       ),
-      getChappFunnelData(startDate, endDate),
+      getGetEmprestimosFunnelData(startDate, endDate),
     ])
 
-    console.log("[v0] getChappKpis: Raw query results:", {
+    console.log("[v0] getGetEmprestimosKpis: Raw query results:", {
       googleTotals: googleTotals[0],
       metaTotals: metaTotals[0],
       faturamentoResult: faturamentoResult[0]
@@ -90,7 +90,7 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
     const metaInvestimento = Number(metaTotals[0]?.total_investimento) || 0
     const faturamentoTotal = Number(faturamentoResult[0]?.total_faturamento) || 0
     
-    console.log("[v0] getChappKpis: Calculated values:", {
+    console.log("[v0] getGetEmprestimosKpis: Calculated values:", {
       googleInvestimento,
       metaInvestimento,
       faturamentoTotal
@@ -124,7 +124,7 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
       tempoMedioFechamento,
     }
   } catch (error) {
-    console.error("Erro ao buscar KPIs do Chapp:", error)
+    console.error("Erro ao buscar KPIs do Get Empréstimos:", error)
     return {
       investimento: 0,
       vendas: 0,
@@ -139,7 +139,7 @@ export async function getChappKpis(startDate?: string, endDate?: string) {
 }
 
 // Fetch daily spending data for chart
-export async function getChappDailySpending(startDate?: string, endDate?: string) {
+export async function getGetEmprestimosDailySpending(startDate?: string, endDate?: string) {
   try {
     const dateFilter = startDate && endDate 
       ? `WHERE data BETWEEN '${startDate}' AND '${endDate}'`
@@ -151,9 +151,9 @@ export async function getChappDailySpending(startDate?: string, endDate?: string
         data as data_original,
         COALESCE(SUM(valor_gasto), 0) as total
       FROM (
-        SELECT data, valor_gasto FROM chapp.bd_google_ads ${dateFilter}
+        SELECT data, valor_gasto FROM getemprestimos.bd_google_ads ${dateFilter}
         UNION ALL
-        SELECT data, valor_gasto FROM chapp.bd_meta_ads ${dateFilter}
+        SELECT data, valor_gasto FROM getemprestimos.bd_meta_ads ${dateFilter}
       ) as combined
       GROUP BY data, data_formatada
       ORDER BY data_original ASC`,
@@ -166,13 +166,13 @@ export async function getChappDailySpending(startDate?: string, endDate?: string
       valor: Number(row.total) || 0,
     }))
   } catch (error) {
-    console.error("Erro ao buscar gastos diários do Chapp:", error)
+    console.error("Erro ao buscar gastos diários do Get Empréstimos:", error)
     return []
   }
 }
 
 // Fetch Meta Ads campaigns with hierarchy
-export async function getChappMetaCampaigns(startDate?: string, endDate?: string): Promise<Campaign[]> {
+export async function getGetEmprestimosMetaCampaigns(startDate?: string, endDate?: string): Promise<Campaign[]> {
   try {
     const dateFilter = startDate && endDate 
       ? `WHERE data BETWEEN '${startDate}' AND '${endDate}'`
@@ -185,7 +185,7 @@ export async function getChappMetaCampaigns(startDate?: string, endDate?: string
         anuncio,
         COALESCE(SUM(valor_gasto), 0) as valor_gasto,
         COALESCE(SUM(leads), 0) as leads
-      FROM chapp.bd_meta_ads
+      FROM getemprestimos.bd_meta_ads
       ${dateFilter}
       GROUP BY campanha, conjunto, anuncio
       ORDER BY campanha, conjunto, anuncio`,
@@ -260,13 +260,13 @@ export async function getChappMetaCampaigns(startDate?: string, endDate?: string
 
     return campanhas
   } catch (error) {
-    console.error("[v0] Erro ao buscar campanhas Meta do Chapp:", error)
+    console.error("[v0] Erro ao buscar campanhas Meta do Get Empréstimos:", error)
     return []
   }
 }
 
 // Fetch Google Ads campaigns (only campaigns, no ad sets)
-export async function getChappGoogleCampaigns(startDate?: string, endDate?: string): Promise<Campaign[]> {
+export async function getGetEmprestimosGoogleCampaigns(startDate?: string, endDate?: string): Promise<Campaign[]> {
   try {
     const dateFilter = startDate && endDate 
       ? `WHERE data BETWEEN '${startDate}' AND '${endDate}'`
@@ -277,7 +277,7 @@ export async function getChappGoogleCampaigns(startDate?: string, endDate?: stri
         campanha,
         COALESCE(SUM(valor_gasto), 0) as valor_gasto,
         COALESCE(SUM(conversoes), 0) as conversoes
-      FROM chapp.bd_google_ads
+      FROM getemprestimos.bd_google_ads
       ${dateFilter}
       GROUP BY campanha
       ORDER BY campanha`,
@@ -298,13 +298,13 @@ export async function getChappGoogleCampaigns(startDate?: string, endDate?: stri
       }
     })
   } catch (error) {
-    console.error("[v0] Erro ao buscar campanhas Google do Chapp:", error)
+    console.error("[v0] Erro ao buscar campanhas Google do Get Empréstimos:", error)
     return []
   }
 }
 
-// Fetch Chapp Funnel data from CRM
-export async function getChappFunnelData(startDate?: string, endDate?: string): Promise<FunnelData[]> {
+// Fetch Get Empréstimos Funnel data from CRM
+export async function getGetEmprestimosFunnelData(startDate?: string, endDate?: string): Promise<FunnelData[]> {
   try {
     const dateFilterCriacao = startDate && endDate 
       ? `DATE(data_criacao) BETWEEN '${startDate}' AND '${endDate}'`
@@ -319,7 +319,7 @@ export async function getChappFunnelData(startDate?: string, endDate?: string): 
       // Novos Leads (usa data_criacao)
       query<any[]>(
         `SELECT COUNT(DISTINCT id_lead) AS total
-        FROM chapp.dados_crm
+        FROM getemprestimos.dados_crm
         WHERE ${dateFilterCriacao}
           AND status = 'Aberto'
           AND etapa = 'Entrada de Leads'`,
@@ -329,10 +329,10 @@ export async function getChappFunnelData(startDate?: string, endDate?: string): 
       // Todas as etapas intermediárias em uma única query
       query<any[]>(
         `SELECT dc.etapa, COUNT(DISTINCT dc.id_lead) AS total
-        FROM chapp.dados_crm dc
+        FROM getemprestimos.dados_crm dc
         JOIN (
           SELECT id_lead, MAX(id) AS max_id
-          FROM chapp.dados_crm
+          FROM getemprestimos.dados_crm
           WHERE ${dateFilterMovimentacao} AND status = 'Aberto'
           GROUP BY id_lead
         ) ult ON dc.id = ult.max_id
@@ -348,10 +348,10 @@ export async function getChappFunnelData(startDate?: string, endDate?: string): 
       // Ganho
       query<any[]>(
         `SELECT COUNT(DISTINCT dc.id_lead) AS total
-        FROM chapp.dados_crm dc
+        FROM getemprestimos.dados_crm dc
         JOIN (
           SELECT id_lead, MAX(id) AS max_id
-          FROM chapp.dados_crm
+          FROM getemprestimos.dados_crm
           WHERE ${dateFilterMovimentacao} AND status = 'Ganho'
           GROUP BY id_lead
         ) ult ON dc.id = ult.max_id`,
@@ -361,10 +361,10 @@ export async function getChappFunnelData(startDate?: string, endDate?: string): 
       // Perdido
       query<any[]>(
         `SELECT COUNT(DISTINCT dc.id_lead) AS total
-        FROM chapp.dados_crm dc
+        FROM getemprestimos.dados_crm dc
         JOIN (
           SELECT id_lead, MAX(id) AS max_id
-          FROM chapp.dados_crm
+          FROM getemprestimos.dados_crm
           WHERE ${dateFilterMovimentacao} AND status = 'Perdido'
           GROUP BY id_lead
         ) ult ON dc.id = ult.max_id`,
@@ -406,7 +406,7 @@ export async function getChappFunnelData(startDate?: string, endDate?: string): 
 
     return funnelData
   } catch (error) {
-    console.error("[v0] Erro ao buscar dados do funil do Chapp:", error)
+    console.error("[v0] Erro ao buscar dados do funil do Get Empréstimos:", error)
     // Retornar dados mockados em caso de erro
     return [
       { etapa: "Novos Leads", quantidade: 1289, percentual: 100 },

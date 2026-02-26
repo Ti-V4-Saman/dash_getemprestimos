@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: ClientPageProps) {
   }
   
   return {
-    title: `${client.name} | Chapp`,
-    description: `Chapp - Dashboard de métricas do ${client.name}`,
+    title: `${client.name} | Get Empréstimos`,
+    description: `Get Empréstimos - Dashboard de métricas do ${client.name}`,
   }
 }
 

@@ -27,10 +27,15 @@ export function DateFilter() {
   
   const { setDateRange } = useDateFilter()
   const [isOpen, setIsOpen] = useState(false)
-  const [selectedPreset, setSelectedPreset] = useState<DatePreset>("ontem")
-  // Por padrao, iniciar com a data de ontem (tanto inicio quanto fim)
-  const [startDate, setStartDate] = useState<Date>(new Date(yesterday))
-  const [endDate, setEndDate] = useState<Date>(new Date(yesterday))
+  const [selectedPreset, setSelectedPreset] = useState<DatePreset>("7dias")
+
+  // Por padrao, iniciar com os ultimos 7 dias (ontem - 6 dias ate ontem)
+  const defaultEnd = new Date(yesterday)
+  const defaultStart = new Date(yesterday)
+  defaultStart.setDate(yesterday.getDate() - 6)
+
+  const [startDate, setStartDate] = useState<Date>(defaultStart)
+  const [endDate, setEndDate] = useState<Date>(defaultEnd)
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date(today.getFullYear(), today.getMonth(), 1))
   const [hoverDate, setHoverDate] = useState<Date | null>(null)
 

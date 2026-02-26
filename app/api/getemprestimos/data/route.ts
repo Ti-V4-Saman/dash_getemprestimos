@@ -5,7 +5,7 @@ import {
   getGoogleTrafficCampaigns,
   getDailyTrafficMetrics,
   getPlatformComparison,
-} from "@/lib/chapp-traffic-data"
+} from "@/lib/getemprestimos-traffic-data"
 
 export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
@@ -32,7 +32,7 @@ export async function GET(request: NextRequest) {
       platformComparison,
     })
   } catch (error) {
-    console.error("Erro na API do Chapp:", error)
+    console.error("Erro na API do Get Empréstimos:", error)
     return NextResponse.json(
       { 
         error: "Erro ao buscar dados",

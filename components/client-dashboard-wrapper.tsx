@@ -65,7 +65,7 @@ export function ClientDashboardWrapper({ clientSlug, initialData }: ClientDashbo
 
   useEffect(() => {
     const fetchFilteredData = async () => {
-      if (clientSlug !== "chapp") {
+      if (clientSlug !== "getemprestimos") {
         setIsLoading(false)
         setIsInitialLoad(false)
         return

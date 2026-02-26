@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useDateFilter } from "@/lib/date-filter-context"
 import type { TrafficMetrics, TrafficCampaign, DailyMetrics, PlatformComparison } from "@/lib/types"
 import { formatarMoeda, formatarNumero, formatarNumeroCompacto } from "@/lib/types"
-import { Loader2, DollarSign, MousePointerClick, Eye, Download, UserPlus, TrendingUp } from "lucide-react"
+import { Loader2, DollarSign, MousePointerClick, Eye, UserPlus, TrendingUp } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { EmptyState } from "@/components/empty-state"
 import { TrafficMetricCard } from "@/components/traffic-metric-card"
@@ -50,7 +50,7 @@ export function TrafficDashboard() {
         const endStr = endDate.toISOString().split("T")[0]
 
         const response = await fetch(
-          `/api/chapp/data?startDate=${startStr}&endDate=${endStr}`
+          `/api/getemprestimos/data?startDate=${startStr}&endDate=${endStr}`
         )
         
         if (response.ok) {
@@ -104,12 +104,6 @@ export function TrafficDashboard() {
       icon: UserPlus,
       description: `CPL: ${formatarMoeda(data.kpis.cpl)}`,
     },
-    {
-      title: "Downloads",
-      value: formatarNumero(data.kpis.downloads),
-      icon: Download,
-      description: `CPD: ${formatarMoeda(data.kpis.cpd)}`,
-    },
   ]
 
   const secondaryMetrics = [
@@ -138,11 +132,6 @@ export function TrafficDashboard() {
       value: formatarNumeroCompacto(data.kpis.cliques),
       subtitle: "Total de cliques",
     },
-    {
-      title: "Alcance",
-      value: formatarNumeroCompacto(data.kpis.alcance),
-      subtitle: "Pessoas alcançadas",
-    },
   ]
 
   return (
@@ -155,7 +144,7 @@ export function TrafficDashboard() {
 
       {/* Main KPI Cards */}
       <section>
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {mainMetrics.map((metric) => (
             <TrafficMetricCard
               key={metric.title}
@@ -171,7 +160,7 @@ export function TrafficDashboard() {
 
       {/* Secondary Metrics Grid */}
       <section>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {secondaryMetrics.map((metric) => (
             <Card key={metric.title} className="p-4">
               <div className="space-y-1">
