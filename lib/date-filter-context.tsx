@@ -14,10 +14,14 @@ export function DateFilterProvider({ children }: { children: ReactNode }) {
   const today = new Date()
   const yesterday = new Date(today)
   yesterday.setDate(today.getDate() - 1)
-  
-  // Por padrao, iniciar com a data de ontem (tanto inicio quanto fim)
-  const [startDate, setStartDate] = useState<Date>(new Date(yesterday))
-  const [endDate, setEndDate] = useState<Date>(new Date(yesterday))
+
+  // Por padrao, iniciar com os ultimos 7 dias (ontem - 6 dias ate ontem)
+  const defaultEnd = new Date(yesterday)
+  const defaultStart = new Date(yesterday)
+  defaultStart.setDate(yesterday.getDate() - 6)
+
+  const [startDate, setStartDate] = useState<Date>(defaultStart)
+  const [endDate, setEndDate] = useState<Date>(defaultEnd)
 
   const setDateRange = (start: Date, end: Date) => {
     setStartDate(start)
